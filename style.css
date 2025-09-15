@@ -1,0 +1,29 @@
+body {
+    margin-right: 70%;
+    display: flex;
+    flex-direction: column;
+}
+
+* {
+    padding: 10px;
+    margin: 5px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+div {
+    border: 2px solid black;
+    margin: 20px;
+}
+
+#bids {
+    background-color: #faebd7;
+}
+
+#Winner {
+    background-color: #90ee90;
+}
+
+button {
+    width: 120px;
+}
