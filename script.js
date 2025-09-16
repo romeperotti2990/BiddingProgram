@@ -14,12 +14,23 @@ document.addEventListener("DOMContentLoaded", () => {
             const bidderName = `Bidder ${index + 1}`;
             const bidValue = parseFloat(bidInputs[index].value);
 
-            if (isNaN(bidValue) || bidValue <= 0) {
+            if (isNaN(bidValue) || bidValue <= 0 || bidValue % 1 !== 0 && bidValue.toString().split(".")[1]?.length > 2) {
                 alert("Please enter a valid positive number.");
                 return;
             }
 
-            bids.push({ name: bidderName, amount: bidValue });
+            let displayValue = bidValue;
+            if(bidValue > 999){
+                const units = ["K", "M", "B", "T", "Q"];
+                const order = Math.floor(Math.log10(bidValue) / 3);
+                const unit = units[order - 1];
+
+                let scaled = bidValue / Math.pow(1000, order);
+                let rounded = Math.round(scaled * 100) / 100;
+                displayValue = rounded.toString().replace(/\.0$/, "").replace(/(\.\d)0$/, "$1") + unit;
+            }
+
+            bids.push({ name: bidderName, amount: bidValue, display: displayValue});
             updateBids();
             updateWinner();
             bidInputs[index].value = ""; // Clear input after placing bid
@@ -33,7 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     function updateBids() {
-        bidsDisplay.textContent = "bids: " + bids.map(b => `${b.name} - $${b.amount}`).join(", ");
+        bidsDisplay.textContent =
+            "bids: " + bids.map(b => `${b.name} - $${b.display}`).join(", ");
     }
 
     function updateWinner() {
@@ -43,6 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const highest = bids.reduce((max, bid) => bid.amount > max.amount ? bid : max);
-        winnerDisplay.textContent = `Highest Bidder: ${highest.name} ($${highest.amount})`;
+        winnerDisplay.textContent = `Highest Bidder: ${highest.name} ($${highest.display})`;
     }
+
 });
