@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     clearButton.addEventListener("click", () => {
         bids = [];
+        localStorage.setItem("bids", []);
         bidsDisplay.textContent = "bids:";
         winnerDisplay.textContent = "Highest Bidder:";
     });
@@ -73,4 +74,6 @@ document.addEventListener("DOMContentLoaded", () => {
         winnerDisplay.textContent = `Highest Bidder: ${highest.name} ($${highest.display})`;
     }
 
+    updateBids();
+    updateWinner();
 });
